@@ -1,0 +1,146 @@
+/* ==========================================================================
+   ANIMATIONS — Ambient South Indian Luxury Motion & Guardrails
+   ========================================================================== */
+
+@keyframes diyaPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes lampGlowRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 198, 107, 0.45), 0 10px 28px rgba(26, 11, 14, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 198, 107, 0), 0 10px 32px rgba(255, 198, 107, 0.35);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -220% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes toranaSway {
+  0%, 100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bokehDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.12);
+    opacity: 0.45;
+  }
+}
+
+@keyframes digitTick {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--petal-drift, 24px)) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.animate-diya {
+  animation: diyaPulse 3.2s ease-in-out infinite;
+}
+
+.animate-lamp-ring {
+  animation: lampGlowRing 2.8s ease-in-out infinite;
+}
+
+.animate-torana {
+  transform-origin: top center;
+  animation: toranaSway 5.5s ease-in-out infinite;
+}
+
+.animate-lotus-spin {
+  animation: slowRotate 40s linear infinite;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 12s ease-in-out alternate infinite;
+}
+
+.animate-digit {
+  animation: digitTick 0.35s var(--ease-silk);
+}
+
+/* Pause all infinite CSS animations when tab is hidden or Lite Mode is active */
+[data-tab-hidden="true"] *,
+[data-lite-mode="true"] * {
+  animation-play-state: paused !important;
+}
+
+[data-lite-mode="true"] .gold-text {
+  animation: none !important;
+  background-position: 50% center;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-diya,
+  .animate-lamp-ring,
+  .animate-torana,
+  .animate-lotus-spin,
+  .animate-ken-burns,
+  .gold-text {
+    animation: none !important;
+  }
+}

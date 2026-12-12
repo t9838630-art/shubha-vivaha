@@ -1,0 +1,79 @@
+/* ==========================================================================
+   DESIGN TOKENS — Traditional South Indian Luxury Wedding
+   ========================================================================== */
+
+:root {
+  /* Core Luxury Palette */
+  --color-ivory: #F6F0E5;
+  --color-ivory-deep: #EDE3D2;
+  --color-antique-gold: #B08A4A;
+  --color-antique-gold-text: #7A5A22;
+  --color-antique-gold-light: #D4B578;
+  --color-antique-gold-dark: #8A6830;
+  --color-temple-maroon: #642B35;
+  --color-temple-maroon-dark: #471C24;
+  --color-temple-maroon-deep: #2B1015;
+  --color-temple-night: #1A0B0E;
+  --color-lamp-glow: #FFC66B;
+  --color-sandalwood: #C8AD83;
+  --color-deep-brown: #34291F;
+  --color-muted-green: #64735A;
+  --color-soft-rose: #D99A9C;
+
+  /* Gold Foil & Motion Tokens */
+  --gold-foil: linear-gradient(
+    135deg,
+    #8A6830 0%,
+    #E8CF94 30%,
+    #B08A4A 55%,
+    #F3E2B3 75%,
+    #9A7437 100%
+  );
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Semantic Surfaces & Text */
+  --surface-primary: var(--color-ivory);
+  --surface-elevated: rgba(255, 251, 245, 0.88);
+  --surface-maroon: var(--color-temple-maroon);
+  --text-primary: var(--color-deep-brown);
+  --text-secondary: rgba(52, 41, 31, 0.86);
+  --text-muted: #5B4B3B;
+  --text-on-maroon: var(--color-ivory);
+  --border-gold: rgba(176, 138, 74, 0.38);
+  --border-gold-strong: rgba(176, 138, 74, 0.72);
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-ceremonial: 'Cinzel', Georgia, serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  /* Fluid Type Scale (Mobile-First) */
+  --text-xs: clamp(0.72rem, 1.8vw, 0.8rem);
+  --text-sm: clamp(0.84rem, 2.2vw, 0.94rem);
+  --text-base: clamp(0.95rem, 2.5vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 3vw, 1.3rem);
+  --text-xl: clamp(1.5rem, 4.2vw, 2.1rem);
+  --text-2xl: clamp(2rem, 5.8vw, 3.15rem);
+  --text-3xl: clamp(2.5rem, 7.2vw, 4.4rem);
+
+  /* Elevation & Glow Shadows */
+  --shadow-soft: 0 12px 32px rgba(52, 41, 31, 0.08);
+  --shadow-gold: 0 8px 28px rgba(176, 138, 74, 0.22);
+  --shadow-lamp: 0 0 28px rgba(255, 198, 107, 0.42), 0 8px 24px rgba(26, 11, 14, 0.35);
+  --shadow-door: 0 24px 60px rgba(26, 11, 14, 0.65);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-arch: 180px 180px 12px 12px;
+  --radius-pill: 9999px;
+
+  /* Layout & Z-Index */
+  --z-background: 1;
+  --z-scene: 10;
+  --z-transition: 40;
+  --z-chrome: 50;
+  --z-modal: 80;
+}

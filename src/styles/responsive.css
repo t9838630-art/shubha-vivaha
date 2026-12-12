@@ -1,0 +1,246 @@
+/* ==========================================================================
+   RESPONSIVE STYLES — Mobile-First Luxury Breakpoints & Zigzag Timeline
+   ========================================================================== */
+
+/* Scene 01 Entrance — 9:16 (1080x1920) Mobile-Portrait Video Framing */
+.entrance-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #3B161E 0%, #1A0B0E 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.entrance-stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* On wider / landscape viewports, lock stage to 9:16 (1080x1920) so doors never crop */
+@media (min-aspect-ratio: 9/16) {
+  .entrance-stage {
+    width: auto;
+    height: 100dvh;
+    max-width: 100vw;
+    aspect-ratio: 9 / 16;
+    border-left: 1px solid rgba(176, 138, 74, 0.32);
+    border-right: 1px solid rgba(176, 138, 74, 0.32);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* Timeline — Mobile First (Line on Left, Events on Right) */
+.timeline-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  margin: 1.5rem auto 1rem;
+  padding: 0.5rem 0;
+  text-align: left;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--color-antique-gold) 8%,
+    var(--color-antique-gold-light) 50%,
+    var(--color-antique-gold) 92%,
+    transparent 100%
+  );
+  transform-origin: top center;
+}
+
+.timeline-row {
+  position: relative;
+  width: 100%;
+  padding-left: 40px;
+  margin-bottom: 2.25rem;
+}
+
+.timeline-row:last-child {
+  margin-bottom: 0.5rem;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 1.6rem;
+  left: 14px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  border: 2px solid var(--color-antique-gold);
+  box-shadow: 0 0 12px rgba(176, 138, 74, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.timeline-marker--featured {
+  width: 22px;
+  height: 22px;
+  border-color: var(--color-temple-maroon);
+  box-shadow: 0 0 18px rgba(176, 138, 74, 0.72);
+}
+
+.timeline-marker-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-antique-gold);
+}
+
+.timeline-marker--featured .timeline-marker-core {
+  width: 8px;
+  height: 8px;
+  background: var(--color-temple-maroon);
+}
+
+.timeline-card {
+  width: 100%;
+  background: rgba(255, 252, 246, 0.88);
+  border: 1px solid rgba(176, 138, 74, 0.36);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+}
+
+.timeline-row--featured .timeline-card {
+  border-color: var(--color-antique-gold);
+  box-shadow: 0 14px 36px rgba(100, 43, 53, 0.14), 0 0 24px rgba(176, 138, 74, 0.22);
+}
+
+.timeline-media {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(176, 138, 74, 0.28);
+}
+
+.timeline-media--featured {
+  height: 205px;
+}
+
+.timeline-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+/* Header label hide on narrow screens (<= 380px) to avoid overlap */
+@media (max-width: 380px) {
+  .progress-scene-label {
+    display: none;
+  }
+}
+
+/* On landscape >= 900px, fill side areas with soft blurred/darkened maroon backdrop */
+@media (min-width: 900px) and (orientation: landscape) {
+  .entrance-backdrop {
+    background:
+      radial-gradient(circle at 22% 50%, rgba(100, 43, 53, 0.55) 0%, transparent 48%),
+      radial-gradient(circle at 78% 50%, rgba(100, 43, 53, 0.55) 0%, transparent 48%),
+      linear-gradient(135deg, #2B1015 0%, #471C24 50%, #240D11 100%);
+  }
+}
+
+/* Tablet & Small Desktop */
+@media (min-width: 640px) {
+  .scene-viewport {
+    padding: 5rem 2.25rem 6rem;
+  }
+
+  .temple-card {
+    padding: 2.75rem 2.5rem;
+  }
+}
+
+/* Desktop — Alternating Zigzag Timeline */
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-row {
+    padding-left: 0;
+    margin-bottom: 2.75rem;
+    display: flex;
+  }
+
+  .timeline-row--left {
+    justify-content: flex-start;
+  }
+
+  .timeline-row--right {
+    justify-content: flex-end;
+  }
+
+  .timeline-marker {
+    left: 50%;
+    top: 2rem;
+  }
+
+  .timeline-card {
+    width: calc(50% - 2.25rem);
+  }
+
+  .timeline-row--featured .timeline-card {
+    width: calc(50% - 1.75rem);
+  }
+}
+
+/* Desktop Temple Pillars (>= 1024px) */
+.desktop-pillars-stage {
+  display: none;
+}
+
+/* Large Desktop */
+@media (min-width: 1024px) {
+  .desktop-pillars-stage {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1100px, 100vw);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .scene-viewport {
+    padding: 5.5rem 4.5rem 6.5rem;
+  }
+
+  .temple-card {
+    padding: 3.25rem 3.25rem;
+  }
+}
+
+/* Short viewports (landscape mobile / small laptops) */
+@media (max-height: 680px) {
+  .scene-viewport {
+    padding-top: 3.8rem;
+    padding-bottom: 4.5rem;
+    justify-content: flex-start;
+  }
+}
